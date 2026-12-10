@@ -1,6 +1,7 @@
 // Genera el PDF del resumen para el médico.
 // Todo se carga bajo demanda: jsPDF y las fuentes solo llegan cuando la persona descarga.
 import { SITE_DOMAIN, SITE_NAME } from '../site.js'
+import { TEST_SOURCES, TEST_REFS, textoPlano } from '../fuentesTest.js'
 
 const COLORS = {
   ink: [34, 56, 63],
@@ -77,10 +78,11 @@ export async function construirPdf({ lectura, rows, pregunta, escalacion }) {
   if (lectura.reporte) {
     const rep = lectura.reporte
     const bloques = []
-    if (rep.seccion2) bloques.push(['SÍNTOMAS REPORTADOS', rep.seccion2])
-    if (rep.seccion3) bloques.push(['CALIDAD DE VIDA', rep.seccion3])
-    if (rep.seccion4) bloques.push(['COMENTARIOS SOBRE LA CAUSA', rep.seccion4])
-    if (rep.seccion5) bloques.push(['HISTORIAL DE TRATAMIENTO', rep.seccion5])
+    const cita = k => ' ' + TEST_REFS[k].map(n => `[${n}]`).join(', ')
+    if (rep.seccion2) bloques.push(['SÍNTOMAS REPORTADOS', rep.seccion2 + cita('seccion2')])
+    if (rep.seccion3) bloques.push(['CALIDAD DE VIDA', rep.seccion3 + cita('seccion3')])
+    if (rep.seccion4) bloques.push(['COMENTARIOS SOBRE LA CAUSA', rep.seccion4 + cita('seccion4')])
+    if (rep.seccion5) bloques.push(['HISTORIAL DE TRATAMIENTO', rep.seccion5 + cita('seccion5')])
 
     if (bloques.length > 0) {
       bloques.forEach(([etq, txt]) => {
@@ -91,6 +93,17 @@ export async function construirPdf({ lectura, rows, pregunta, escalacion }) {
         const t = doc.splitTextToSize(txt, CONTENT)
         doc.text(t, M, y)
         y += t.length * 4.2 + 4.5
+      })
+      // referencias del reporte (estilo IEEE)
+      const usadas = [...new Set(['seccion2', 'seccion3', 'seccion4', 'seccion5'].filter(k => rep[k]).flatMap(k => TEST_REFS[k]))].sort((a, b) => a - b)
+      set('bold', 7, COLORS.cerulean)
+      doc.text('REFERENCIAS', M, y)
+      y += 3.8
+      set('normal', 6.5, COLORS.soft)
+      usadas.forEach(n => {
+        const t = doc.splitTextToSize(`[${n}] ${textoPlano(TEST_SOURCES.find(s => s.n === n).text)}`, CONTENT)
+        doc.text(t, M, y)
+        y += t.length * 3.1 + 1.2
       })
       y += 2
     }

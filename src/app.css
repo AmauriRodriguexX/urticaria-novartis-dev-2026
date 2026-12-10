@@ -1139,6 +1139,8 @@ h1 em { font-style: normal; color: var(--accent); }
 .diary-progress strong { color: var(--ink); }
 .diary-legend { display: grid; gap: var(--s-3, 14px); margin-bottom: var(--s-4, 20px); padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
 .diary-legend strong { display: block; margin-bottom: 6px; color: var(--ink); font: 700 13px var(--font-barlow); }
+.diary-uas-note { margin: var(--s-3, 14px) 0 0; color: var(--soft); font-size: 14px; line-height: 1.5; }
+.diary-uas-note strong { color: var(--ink); }
 .diary-legend ul { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
 .diary-legend li { display: flex; align-items: center; gap: 6px; color: var(--soft); font-size: 13px; }
 .diary-legend i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 12px var(--font-barlow); font-style: normal; text-shadow: 0 1px 1px rgba(0,0,0,.25); }
@@ -1389,6 +1391,8 @@ h1 em { font-style: normal; color: var(--accent); }
 
 /* Resultado del quiz: mitos sobre la causa */
 .myth-card { display: grid; gap: 6px; margin: var(--s-4) 0; padding: var(--s-3) var(--s-4); border-left: 4px solid var(--accent); border-radius: 4px 14px 14px 4px; background: var(--accentSoft); color: var(--soft); font-size: 14px; line-height: 1.5; text-align: left; }
+.test-fuentes { margin: 0 0 var(--s-4); text-align: left; }
+.test-fuentes .fuentes { margin-top: 0; }
 .myth-card strong { color: var(--ink); font: 700 16px/1.3 var(--font-barlow); }
 .myth-card a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 

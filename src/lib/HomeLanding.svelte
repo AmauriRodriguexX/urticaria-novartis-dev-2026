@@ -39,7 +39,7 @@
     <div class="home-definition-copy">
       <p class="eyebrow accent">Información para entender lo que pasa en tu piel</p>
       <h2 id="home-definition-title">¿Qué es la urticaria crónica espontánea?</h2>
-      <p class="home-lead">La urticaria crónica espontánea es una afección de la piel caracterizada por la aparición recurrente de <strong>habones (ronchas)</strong> y/o <strong>hinchazón (angioedema)</strong> durante más de 6 semanas, sin que exista una causa externa evidente y sin dejar marcas ni cicatrices.</p>
+      <p class="home-lead">La urticaria crónica espontánea es una afección de la piel caracterizada por la aparición recurrente de <strong>habones (ronchas)</strong> y/o <strong>hinchazón (angioedema)</strong> durante más de 6 semanas, sin que exista una causa externa evidente y sin dejar marcas ni cicatrices.<Cita refs={1} prefix="ref" /></p>
       <p>No es contagiosa ni es tu culpa. Se trata de un padecimiento que hoy en día puede tratarse con éxito si acudes con un especialista médico.<Cita refs={1} prefix="ref" /></p>
       <ul class="home-facts" aria-label="Datos clave de la urticaria crónica espontánea">
         {#each facts as fact}

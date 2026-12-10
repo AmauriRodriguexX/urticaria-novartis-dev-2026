@@ -4,6 +4,9 @@
   import { construirFlujo, esUrgencia, leerResultado, construirResumen, ESCALACION, PREGUNTA_CLAVE, mostrarPreguntaClave } from './cuestionario.js'
   import { DARK } from './context.js'
   import Icon from './Icon.svelte'
+  import CitaLocal from './CitaLocal.svelte'
+  import Fuentes from './Fuentes.svelte'
+  import { TEST_SOURCES, TEST_REFS } from './fuentesTest.js'
   import Directorio from './Directorio.svelte'
   import ScaleSelect from './ScaleSelect.svelte'
   import { routeHref } from './siteContent.js'
@@ -340,20 +343,20 @@
         {#if mitos.length}
           <aside class="myth-card" role="note">
             <strong>Has escuchado {mitos.length === 1 ? 'un comentario' : `${mitos.length} comentarios`} sobre la causa de tus ronchas.</strong>
-            <span>En la urticaria crónica espontánea las ronchas aparecen sin un desencadenante externo identificable{mitos.includes('estres') ? '; el estrés suele ser una consecuencia, no la causa' : ''}. Conversarlo con un especialista ayuda a aclararlo.
-              <a href="https://doi.org/10.4168/aair.2025.17.5.531" target="_blank" rel="noopener">Fuente<span class="sr-only"> (se abre en otra pestaña)</span></a></span>
+            <span>En la urticaria crónica espontánea las ronchas aparecen sin un desencadenante externo identificable{mitos.includes('estres') ? '; el estrés suele ser una consecuencia, no la causa' : ''}. Conversarlo con un especialista ayuda a aclararlo.<CitaLocal refs={TEST_REFS.mitos} prefix="test" /></span>
           </aside>
         {/if}
 
         {#if lectura.reporte && [2, 3, 4, 5, 6].some(n => lectura.reporte[`seccion${n}`])}
           <div class="report-box" style="margin: 1.5rem 0; padding: 1.25rem; background: var(--card, #fff); border-radius: 14px; border: 1px solid var(--border, #e6e2d4); line-height: 1.6; font-size: 0.98rem; text-align: left;">
-            {#if lectura.reporte.seccion2}<p style="margin-bottom: 0.75rem;"><strong>Síntomas:</strong> {lectura.reporte.seccion2}</p>{/if}
-            {#if lectura.reporte.seccion3}<p style="margin-bottom: 0.75rem;"><strong>Impacto diario:</strong> {lectura.reporte.seccion3}</p>{/if}
-            {#if lectura.reporte.seccion4}<p style="margin-bottom: 0.75rem;"><strong>Comentarios sobre la causa:</strong> {lectura.reporte.seccion4}</p>{/if}
-            {#if lectura.reporte.seccion5}<p style="margin-bottom: 0.75rem;"><strong>Historial médico:</strong> {lectura.reporte.seccion5}</p>{/if}
-            {#if lectura.reporte.seccion6}<p style="margin-bottom: 0; color: var(--accent, #e0584d); font-weight: 600;">{lectura.reporte.seccion6}</p>{/if}
+            {#if lectura.reporte.seccion2}<p style="margin-bottom: 0.75rem;"><strong>Síntomas:</strong> {lectura.reporte.seccion2}<CitaLocal refs={TEST_REFS.seccion2} prefix="test" /></p>{/if}
+            {#if lectura.reporte.seccion3}<p style="margin-bottom: 0.75rem;"><strong>Impacto diario:</strong> {lectura.reporte.seccion3}<CitaLocal refs={TEST_REFS.seccion3} prefix="test" /></p>{/if}
+            {#if lectura.reporte.seccion4}<p style="margin-bottom: 0.75rem;"><strong>Comentarios sobre la causa:</strong> {lectura.reporte.seccion4}<CitaLocal refs={TEST_REFS.seccion4} prefix="test" /></p>{/if}
+            {#if lectura.reporte.seccion5}<p style="margin-bottom: 0.75rem;"><strong>Historial médico:</strong> {lectura.reporte.seccion5}<CitaLocal refs={TEST_REFS.seccion5} prefix="test" /></p>{/if}
+            {#if lectura.reporte.seccion6}<p style="margin-bottom: 0; color: var(--accent, #e0584d); font-weight: 600;">{lectura.reporte.seccion6}<CitaLocal refs={TEST_REFS.seccion6} prefix="test" /></p>{/if}
           </div>
         {/if}
+        {#if mitos.length || (lectura.reporte && [2, 3, 4, 5, 6].some(n => lectura.reporte[`seccion${n}`]))}<div class="test-fuentes"><Fuentes sources={TEST_SOURCES} prefix="test" /></div>{/if}
 
         {#if escalacion}<p class="escalation">{ESCALACION.enPantalla}</p>{/if}
         <div class="summary">

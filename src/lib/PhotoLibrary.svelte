@@ -7,7 +7,7 @@
   const photos = [
     { id: 1, title: 'Ronchas en la espalda', description: 'Ronchas tenues y rosados distribuidos en la espalda.', image: 'biblioteca/bib-01.jpg', credit: 'Foto: Ericalens, Wikimedia Commons · CC BY 3.0', className: 'photo-tall' },
     { id: 2, title: 'Ronchas en la mano', description: 'Ronchas rojizas y elevadas en el dorso de la mano, algunas unidas en placas.', image: 'biblioteca/bib-02.jpg', credit: 'Foto: Membeth, Wikimedia Commons · CC0', className: 'photo-wide' },
-    { id: 3, title: 'Hinchazón de párpados y labios', description: 'Hinchazón (angioedema) en párpados, nariz y labios en una persona con urticaria crónica espontánea. Suele durar de 1 a 3 días.', image: 'biblioteca/bib-10-uce-angioedema.jpg', credit: 'Foto: Rezendevaleria, Wikimedia Commons · CC BY-SA 4.0', className: 'photo-tall' },
+    { id: 3, title: 'Hinchazón de párpados y labios', description: 'Hinchazón (angioedema) en párpados, nariz y labios en una persona con urticaria crónica espontánea. Suele durar de 1 a 3 días.', image: 'biblioteca/bib-10-uce-angioedema-ojos.jpg', credit: 'Foto: Rezendevaleria, Wikimedia Commons · CC BY-SA 4.0 · Modificada: ojos cubiertos', className: 'photo-tall' },
     { id: 4, title: 'Ronchas en el brazo', description: 'Ronchas rojizas de bordes bien definidos en el antebrazo.', image: 'biblioteca/bib-04.jpg', credit: 'Foto: Heckat, Wikimedia Commons · Dominio público', className: 'photo-tall' },
     { id: 5, title: 'Ronchas en el costado', description: 'Ronchas con forma de anillo en el costado: presentación típica de la urticaria crónica espontánea.', image: 'biblioteca/bib-11-uce-ronchas.jpg', credit: 'Foto: ECARF, Wikimedia Commons · CC BY 4.0', className: 'photo-standard' },
     { id: 6, title: 'Ronchas en la palma', description: 'Ronchas con forma de anillo en la palma de la mano.', image: 'biblioteca/bib-06.jpg', credit: 'Foto: Klaus D. Peter, Wikimedia Commons · CC BY 3.0 DE', className: 'photo-standard' },
@@ -78,7 +78,7 @@
     {/each}
   </div>
 
-  <p class="library-note"><Icon name="info" size={16} /> Fotografías clínicas reales de pacientes (Wikimedia Commons); el crédito y la licencia aparecen en cada imagen. Son referencias educativas y no sustituyen una valoración médica.</p>
+  <p class="library-note"><Icon name="info" size={16} /> <span><strong>Imágenes libres de uso:</strong> fotografías clínicas reales de pacientes, publicadas en Wikimedia Commons con licencias abiertas (Creative Commons o dominio público). El crédito y la licencia aparecen en cada imagen. En las fotos donde se ve el rostro completo se cubrieron los ojos para proteger la identidad. Son referencias educativas y no sustituyen una valoración médica.</span></p>
 </section>
 
 {#if selected}

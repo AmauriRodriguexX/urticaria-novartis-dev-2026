@@ -2,9 +2,11 @@
   import { onMount, tick } from 'svelte'
   import { fly } from 'svelte/transition'
   import UasGauge from './UasGauge.svelte'
+  import Cita from './Cita.svelte'
   import Icon from './Icon.svelte'
   import PrivacyNote from './PrivacyNote.svelte'
   export let ref = null   // número de la referencia del medidor en la lista de la página
+  export let uasRefs = null   // referencias de la escala UAS7 (de dónde sale)
 
   const blankDays = () => Array.from({ length: 7 }, (_, index) => ({ day: `Día ${index + 1}`, date: '', hives: null, itch: null }))
   const weekdayNames = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
@@ -293,7 +295,7 @@
   </div>
   <div class="diary-table-wrap">
     <table class="diary-table">
-      <thead><tr><th scope="col">Día</th><th scope="col">Fecha</th><th scope="col">Habones (ronchas)<br /><small>0 a 3</small></th><th scope="col">Comezón<br /><small>0 a 3</small></th></tr></thead>
+      <thead><tr><th scope="col">Día</th><th scope="col">Fecha</th><th scope="col">Habones (ronchas)<br /><small>0 a 3 por día</small></th><th scope="col">Comezón<br /><small>0 a 3 por día</small></th></tr></thead>
       <tbody>
         {#each days as day, i (day.day)}
           <tr>
@@ -314,6 +316,7 @@
       <tfoot><tr><th scope="row">Suma de la semana</th><td class="cell-date"></td><td><span class="cell-label" aria-hidden="true">Habones</span>{hivesTotal}</td><td><span class="cell-label" aria-hidden="true">Comezón</span>{itchTotal}</td></tr></tfoot>
     </table>
   </div>
+  <p class="diary-uas-note"><strong>Escala UAS7:</strong> cada día calificas ronchas y comezón de 0 a 3. La suma de los 7 días va de <strong>0 a 42 puntos</strong> (hasta 21 de ronchas y 21 de comezón).{#if uasRefs}<Cita refs={uasRefs} prefix="ref" />{/if}</p>
   {#if filled === 7}
     <UasGauge total={hivesTotal + itchTotal} titulo="Tu puntaje UAS7 de esta semana" aviso="Es la suma de ronchas y comezón de los 7 días. Llévalo a tu consulta: solo un especialista puede evaluar tu actividad." {ref} />
   {:else}

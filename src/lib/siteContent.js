@@ -295,9 +295,12 @@ export const landingPages = {
     ],
     diaryTool: true,
     diaryRef: 1,
+    uasRefs: [2, 3],
     // Referencias de la página (numeración propia), estilo IEEE
     sources: [
-      { n: 1, short: 'Bernstein et al. (2023)', text: 'J. A. Bernstein, A. Gim&eacute;nez-Arnau, M. Maurer, <em>et al.</em>, &ldquo;Why a complete response is the treatment aim in chronic spontaneous urticaria,&rdquo; <em>J. Clin. Med.</em>, vol. 12, no. 10, Art. no. 3561, 2023, doi: 10.3390/jcm12103561.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10219198/' }
+      { n: 1, short: 'Bernstein et al. (2023)', text: 'J. A. Bernstein, A. Gim&eacute;nez-Arnau, M. Maurer, <em>et al.</em>, &ldquo;Why a complete response is the treatment aim in chronic spontaneous urticaria,&rdquo; <em>J. Clin. Med.</em>, vol. 12, no. 10, Art. no. 3561, 2023, doi: 10.3390/jcm12103561.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10219198/' },
+      { n: 2, short: 'Zuberbier et al. (2022)', text: 'T. Zuberbier, A. H. Abdul Latiff, M. Abuzakouk, <em>et al.</em>, &ldquo;The international EAACI/GA&sup2;LEN/EuroGuiDerm/APAAACI guideline for the definition, classification, diagnosis, and management of urticaria,&rdquo; <em>Allergy</em>, vol. 77, no. 3, pp. 734&ndash;766, 2022, doi: 10.1111/all.15090.', url: 'https://doi.org/10.1111/all.15090' },
+      { n: 3, short: 'M&#322;ynek et al. (2008)', text: 'A. M&#322;ynek, A. Zalewska-Janowska, P. Martus, P. Staubach, T. Zuberbier, and M. Maurer, &ldquo;How to assess disease activity in patients with chronic urticaria?,&rdquo; <em>Allergy</em>, vol. 63, no. 6, pp. 777&ndash;780, 2008, doi: 10.1111/j.1398-9995.2008.01726.x.', url: 'https://doi.org/10.1111/j.1398-9995.2008.01726.x' }
     ],
     closing: { title: '¿Listo para tu próxima consulta?', text: 'Lleva tus observaciones y preguntas para conversar con un profesional de la salud.', cta: { label: 'Buscar especialista', route: 'directorio-medico' } }
   },

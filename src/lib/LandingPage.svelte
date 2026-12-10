@@ -81,7 +81,7 @@
     <aside class="sample-page-notice" role="note"><p>{page.sampleNotice.text}</p><button type="button" aria-label="Cerrar aviso" title="Cerrar aviso" on:click={dismissSampleNotice}><Icon name="close" size={18} /></button></aside>
   {/if}
 
-  {#if page.diaryTool}<SymptomDiary ref={page.diaryRef} />{/if}
+  {#if page.diaryTool}<SymptomDiary ref={page.diaryRef} uasRefs={page.uasRefs} />{/if}
   {#if page.directoryTool}<section class="directory-page" aria-label="Directorio de especialistas"><Directorio {ctx} /></section>{/if}
 
   <div class="content-sections">
