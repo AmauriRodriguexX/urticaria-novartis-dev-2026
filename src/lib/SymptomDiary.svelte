@@ -315,7 +315,7 @@
     </table>
   </div>
   {#if filled === 7}
-    <UasGauge total={hivesTotal + itchTotal} titulo="Tu puntaje UAS7 de esta semana" aviso="Es la suma de habones (ronchas) y comezón de los 7 días. Llévalo a tu consulta: solo un especialista puede evaluar tu actividad." {ref} />
+    <UasGauge total={hivesTotal + itchTotal} titulo="Tu puntaje UAS7 de esta semana" aviso="Es la suma de ronchas y comezón de los 7 días. Llévalo a tu consulta: solo un especialista puede evaluar tu actividad." {ref} />
   {:else}
     <!-- El UAS7 solo es válido con 7 días: con menos, la suma siempre sale baja y puede confundir -->
     <div class="diary-partial">

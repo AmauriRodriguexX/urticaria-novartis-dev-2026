@@ -138,7 +138,7 @@ export const landingPages = {
           types: [
             { key: 'uce', name: 'Urticaria crónica espontánea', highlight: true },
             { key: 'aguda', name: 'Urticaria aguda' },
-            { key: 'inducible', name: 'Urticaria inducible' }
+            { key: 'inducible', name: 'Urticaria crónica inducible' }
           ],
           topics: [
             { icon: 'auto_awesome', label: '¿Qué la puede desencadenar?', values: {

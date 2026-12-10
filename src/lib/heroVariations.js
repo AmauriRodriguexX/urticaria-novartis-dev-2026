@@ -41,7 +41,7 @@ const HOME_TITULOS = {
   manana: `Empieza tu día libre de comezón: ${COLA}`,
   'manana-calor': `Afronta el calor de la mañana sin ronchas: ${COLA}`,
   'manana-frio': `¿Mañanas frías y piel irritada? ${COLA}`,
-  tarde: `Recupera tu tarde y para la comezón: ${COLA}`,
+  tarde: `Recupera tu tarde y detén la comezón: ${COLA}`,
   'tarde-calor': `Que ni el calor ni la comezón detengan tu día: ${COLA}`,
   'tarde-frio': `¿Frío y comezón?: ${COLA}`,
   noche: `¿La comezón no te deja dormir? ${COLA}`,

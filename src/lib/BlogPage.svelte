@@ -31,7 +31,7 @@
       <div class="blog-article-byline"><span>{article.readTime}</span></div>
       <figure class="blog-article-cover">
         <img src={imageUrl(article.image)} alt={article.imageAlt} />
-        <figcaption>Imagen ilustrativa y representativa; no muestra un paciente ni una situación clínica.</figcaption>
+        <figcaption>Las imágenes empleadas no corresponden a pacientes reales.</figcaption>
       </figure>
 
       <article class="blog-prose">
