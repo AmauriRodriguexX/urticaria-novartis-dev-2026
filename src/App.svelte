@@ -8,6 +8,7 @@
   import HomeLanding from './lib/HomeLanding.svelte'
   import LandingPage from './lib/LandingPage.svelte'
   import BlogPage from './lib/BlogPage.svelte'
+  import Community from './lib/Community.svelte'
   import { blogDrafts } from './lib/blogDrafts.js'
   import { themes } from './lib/campaign.js'
   import { DARK, SOLID, resolveContext, forcedFromUrl } from './lib/context.js'
@@ -224,6 +225,8 @@
     </main>
   {:else if isBlogRoute}
     <BlogPage article={blogArticle} />
+  {:else if route === 'testimonios'}
+    <main id="main-content" class="testimonials-main"><Community /></main>
   {:else if page}
     <LandingPage {page} {ctx} onQuiz={openQuiz} isResources={route === 'recursos-herramientas'} />
     {#if route === 'recursos-herramientas'}<PhotoLibrary />{/if}

@@ -1,4 +1,5 @@
 <script>
+  import { casos, LEYENDA_RELATOS } from './testimonios.js'
   import { homeArticles, homeSources, routeHref, blogVacio, BLOG_VACIO } from './siteContent.js'
   import { blogDrafts } from './blogDrafts.js'
   import Icon from './Icon.svelte'
@@ -27,6 +28,7 @@
     { icon: 'stethoscope', title: 'Encuentra tratamiento', text: 'Conoce cómo se aborda la urticaria crónica espontánea y prepara tu conversación con un especialista médico.', tag: 'Médicos certificados', cta: 'Buscar especialista', href: routeHref('directorio-medico') }
   ]
 
+  const stories = casos.filter(caso => caso.homeQuote)
 
   const pillars = ['Romper el aislamiento', 'Educar a la sociedad', 'Herramientas prácticas para tu bienestar']
 
@@ -81,6 +83,26 @@
         </li>
       {/each}
     </ol>
+  </section>
+
+  <section class="home-stories" aria-labelledby="home-stories-title" data-reveal>
+    <div class="home-stories-intro">
+      <p class="eyebrow accent">Testimonios</p>
+      <h2 id="home-stories-title">Historias como la tuya: no estás solo en este camino</h2>
+      <p>Miles de mexicanos viven con urticaria crónica. Conocer cómo puede ser el camino hacia el control es el primer paso para no perder la esperanza.</p>
+      <p class="home-stories-note"><small>{LEYENDA_RELATOS}</small></p>
+      <a class="button secondary" href={routeHref('testimonios')}>Ver todos los relatos <Icon name="arrow_forward" size={18} /></a>
+    </div>
+    <div class="home-story-grid">
+      {#each stories as story}
+        <article class="home-story-card">
+          <span class="home-story-mark" aria-hidden="true">“</span>
+          <h3>Relato ilustrativo</h3>
+          <blockquote>{story.homeQuote}</blockquote>
+          
+        </article>
+      {/each}
+    </div>
   </section>
 
   <section class="home-blog" aria-labelledby="home-blog-title" data-reveal>
