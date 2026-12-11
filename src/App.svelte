@@ -18,6 +18,7 @@
   import pageMetadata from './lib/pageMetadata.json'
   import { SITE_DOMAIN, SITE_NAME, SITE_URL, CONTENT_ID, VIGENCIA, LEGAL_LINKS } from './lib/site.js'
   import LogoNovartis from './lib/LogoNovartis.svelte'
+  import CookieBanner from './lib/CookieBanner.svelte'
   import { initGlossary } from './lib/glossary.js'
 
   let route = routeFromPath()
@@ -29,6 +30,7 @@
   let now = new Date()
   let quizInitialPhase = 'quiz'
   let modalCtx = 'dia'
+  let cookiesOpen = false
 
   $: autoCtx = resolveContext(now, geoData)
   $: ctx = forced || autoCtx
@@ -98,7 +100,7 @@
   // Ayuda emergente automática para términos como UAS7 en todo el sitio
   onMount(() => initGlossary(document.body))
   $: diaryHref = `${routeHref('diario')}#registro`
-  $: showDiaryFab = route !== 'diario' && !quizOpen && !menuOpen
+  $: showDiaryFab = route !== 'diario' && !quizOpen && !menuOpen && !cookiesOpen
   async function openMenu() {
     menuOpen = true
     document.documentElement.classList.add('menu-open')
@@ -241,12 +243,14 @@
     <small>Este contenido es solo información general y no sustituye el consejo médico. Si tienes síntomas, habla con un profesional de la salud.</small>
     <small>Las imágenes de personas son ilustrativas y no corresponden a pacientes ni a profesionales de la salud reales, salvo las fotografías clínicas de referencia, que se identifican con su crédito.</small>
     <small>Novartis Farmacéutica, S.A. de C.V. con domicilio en Av. Insurgentes Sur No.2475, Piso 3, Barrio Loreto, Álvaro Obregón, 01090 Ciudad de México, México</small>
-    <nav class="footer-legal-links" aria-label="Información legal">{#each LEGAL_LINKS as l}<a href={l.href}>{l.label}</a>{/each}</nav>
+    <nav class="footer-legal-links" aria-label="Información legal">{#each LEGAL_LINKS as l}<a href={l.href}>{l.label}</a>{/each}<button type="button" on:click={() => (cookiesOpen = true)}>Configuración de cookies</button></nav>
     <div class="footer-domain">
       <a href={routeHref('')}>{SITE_DOMAIN}</a>
       <span>© {new Date().getFullYear()} {SITE_NAME}</span>
     </div>
   </footer>
+
+  <CookieBanner bind:open={cookiesOpen} />
 
   {#if quizOpen}<QuizModal ctx={modalCtx} initialPhase={quizInitialPhase} onClose={closeQuiz} />{/if}
 </div>

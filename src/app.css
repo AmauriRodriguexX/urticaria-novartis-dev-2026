@@ -167,6 +167,21 @@ h1 em { font-style: normal; color: var(--accent); }
 .footer-legal-links { grid-column: 1; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
 .footer-legal-links a { color: var(--soft); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .footer-legal-links a:hover { color: var(--accent); }
+.footer-legal-links button { padding: 0; border: 0; background: none; cursor: pointer; color: var(--soft); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal-links button:hover { color: var(--accent); }
+
+/* ---------- aviso de cookies (barra inferior) ---------- */
+.cookie-banner { position: fixed; z-index: 25; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: var(--s-4) var(--s-5); max-width: 960px; margin: 0 auto; padding: var(--s-4) var(--s-5); border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--bg-solid, var(--bg)); color: var(--ink); box-shadow: 0 16px 40px rgba(0, 0, 0, .22); }
+.cookie-banner p { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; }
+.cookie-banner a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+.cookie-actions { display: flex; flex: none; gap: var(--s-3); }
+.cookie-actions .button { width: auto; min-height: 44px; padding: 10px 22px; box-shadow: none; }
+.cookie-actions .button.secondary { border: 1px solid var(--border); background: var(--card); color: var(--ink); }
+.cookie-actions .button.secondary:hover { border-color: var(--accent); background: var(--accentSoft); }
+@media (max-width: 640px) {
+  .cookie-banner { flex-direction: column; align-items: stretch; padding: var(--s-4); }
+  .cookie-actions .button { flex: 1; }
+}
 .site-footer .footer-legal { color: var(--soft); font-weight: 600; }
 .footer-domain { display: flex; flex-direction: column; gap: 2px; margin-top: var(--s-2); }
 .footer-domain a { display: inline-flex; align-self: flex-start; color: var(--accent); font: 600 20px/1.1 var(--font-barlow-c); letter-spacing: .01em; text-decoration: none; }
