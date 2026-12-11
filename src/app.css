@@ -1494,10 +1494,3 @@ h1 em { font-style: normal; color: var(--accent); }
 .shell.dark .diary-toast .icon, .dark .diary-toast .icon { color: #1f7a45; }
 .diary-toast { width: max-content; max-width: min(460px, calc(100% - 32px)); line-height: 1.35; }
 .diary-toast .icon, .dark .diary-toast .icon, .shell.dark .diary-toast .icon { padding: 3px; background: #1f8f4e; color: #fff; }
-
-/* ---------- TEMPORAL: modo revisión ?cambios (borrar junto con lib/marcaCambios.js) ---------- */
-.cambios-capa { position: fixed; z-index: 1500; inset: 0; pointer-events: none; }
-.cambio-caja { position: fixed; border: 3px solid #d9342b; border-radius: 8px; box-shadow: 0 0 0 3px rgba(217,52,43,.18); }
-.cambio-caja span { position: absolute; left: -3px; bottom: calc(100% + 3px); max-width: min(360px, 88vw); padding: 3px 9px; border-radius: 6px; background: #d9342b; color: #fff; font: 700 11.5px/1.3 var(--font-montserrat); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
-.cambio-caja.dentro span { bottom: auto; top: 3px; left: 3px; }
-.cambios-aviso { position: fixed; z-index: 2000; bottom: 10px; left: 10px; padding: 6px 14px; border-radius: 999px; background: #d9342b; color: #fff; font: 700 12px var(--font-montserrat); box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }

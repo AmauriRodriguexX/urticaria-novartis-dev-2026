@@ -8,7 +8,6 @@
   import HomeLanding from './lib/HomeLanding.svelte'
   import LandingPage from './lib/LandingPage.svelte'
   import BlogPage from './lib/BlogPage.svelte'
-  import Community from './lib/Community.svelte'
   import { blogDrafts } from './lib/blogDrafts.js'
   import { themes } from './lib/campaign.js'
   import { DARK, SOLID, resolveContext, forcedFromUrl } from './lib/context.js'
@@ -20,7 +19,6 @@
   import LogoNovartis from './lib/LogoNovartis.svelte'
   import CookieBanner from './lib/CookieBanner.svelte'
   import { initGlossary } from './lib/glossary.js'
-  import { initMarcaCambios } from './lib/marcaCambios.js' // TEMPORAL: modo revisión ?cambios
 
   let route = routeFromPath()
   // Todo es automático (hora, clima y ciudad). ?vista= solo fuerza un escenario en las ligas de prueba.
@@ -100,7 +98,6 @@
   onMount(readDiary)
   // Ayuda emergente automática para términos como UAS7 en todo el sitio
   onMount(() => initGlossary(document.body))
-  onMount(initMarcaCambios)
   $: diaryHref = `${routeHref('diario')}#registro`
   $: showDiaryFab = route !== 'diario' && !quizOpen && !menuOpen && !cookiesOpen
   async function openMenu() {
@@ -229,8 +226,6 @@
     </main>
   {:else if isBlogRoute}
     <BlogPage article={blogArticle} />
-  {:else if route === 'testimonios'}
-    <main id="main-content" class="testimonials-main"><Community /></main>
   {:else if page}
     <LandingPage {page} {ctx} onQuiz={openQuiz} isResources={route === 'recursos-herramientas'} />
     {#if route === 'recursos-herramientas'}<PhotoLibrary />{/if}

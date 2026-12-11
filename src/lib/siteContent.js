@@ -5,7 +5,7 @@ import { NOTA_TEST } from './site.js'
 const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`
 
 // Parámetros de las ligas de prueba (escenario, hora, ciudad, clima) que se conservan al navegar entre páginas.
-const TEST_PARAMS = ['vista', 'hora', 'ciudad', 'city', 'temp', 'temperatura', 'blog', 'cambios']
+const TEST_PARAMS = ['vista', 'hora', 'ciudad', 'city', 'temp', 'temperatura', 'blog']
 
 // Vista para capturas: ?blog=vacio muestra el blog sin artículos (Novartis aún no valida ninguno).
 // Sin el parámetro, el sitio sigue mostrando los artículos de ejemplo.
@@ -43,7 +43,6 @@ export const navigation = [
   { label: 'Síntomas', slug: 'sintomas' },
   { label: 'Tratamientos', slug: 'tratamiento' },
   { label: 'Directorio', slug: 'directorio-medico' },
-  { label: 'Testimonios', slug: 'testimonios' },
   { label: 'Blog', slug: 'blog' },
   { label: 'Acerca de', slug: 'sobre-nosotros' }
 ]
@@ -228,36 +227,6 @@ export const landingPages = {
       }
     ],
     closing: { title: 'Da el siguiente paso con acompañamiento médico', cta: { label: 'Encuentra un especialista', route: 'directorio-medico' } }
-  },
-  testimonios: {
-    ...pageMetadata.testimonios,
-    eyebrow: 'Experiencias para compartir',
-    title: 'Historias sobre urticaria crónica espontánea',
-    intro: 'Relatos ilustrativos sobre la urticaria crónica espontánea.',
-    ctas: [{ label: 'Conoce nuestros recursos', route: 'recursos-herramientas' }],
-    sections: [
-      {
-        title: 'Así se verá un relato',
-        intro: 'Ejemplos de los temas y el formato que podrían tener las historias compartidas en este espacio.',
-        cards: [
-          { title: 'Lo que observo', sampleQuote: '“Quiero contar cuándo aparecen las molestias y qué cambios noto durante el día.”' },
-          { title: 'Cómo lo converso', sampleQuote: '“Estoy preparando algunas notas para explicar en consulta cómo me siento.”' },
-          { title: 'Lo que quiero preguntar', sampleQuote: '“Anoté mis dudas para hablar sobre ellas con un profesional de la salud.”' }
-        ]
-      },
-      {
-        title: 'Un espacio para historias autorizadas',
-        paragraphs: ['Todas las historias son 100 % anónimas: no se publican nombres, edades ni ciudades. Cada experiencia es personal y no sustituye la orientación de un profesional de la salud.']
-      },
-      {
-        title: 'Preguntas frecuentes sobre las historias',
-        faqs: [
-          { question: '¿Puedo compartir mi testimonio de forma anónima?', answer: 'Sí. Todas las historias se publican de forma anónima, sin nombre, edad ni ciudad.' },
-          { question: '¿Cómo puedo ponerme en contacto con un especialista?', answer: 'Puedes acceder directamente a nuestro directorio médico para ubicar especialistas certificados cerca de tu localidad.', cta: { label: 'Ir al directorio médico', route: 'directorio-medico' } }
-        ]
-      }
-    ],
-    closing: { title: 'Mientras tanto, consulta los recursos disponibles', text: 'Explora herramientas para reconocer y registrar tus síntomas.', cta: { label: 'Ir a recursos', route: 'recursos-herramientas' } }
   },
   diario: {
     ...pageMetadata.diario,
