@@ -20,6 +20,7 @@
   import LogoNovartis from './lib/LogoNovartis.svelte'
   import CookieBanner from './lib/CookieBanner.svelte'
   import { initGlossary } from './lib/glossary.js'
+  import { initMarcaCambios } from './lib/marcaCambios.js' // TEMPORAL: modo revisión ?cambios
 
   let route = routeFromPath()
   // Todo es automático (hora, clima y ciudad). ?vista= solo fuerza un escenario en las ligas de prueba.
@@ -99,6 +100,7 @@
   onMount(readDiary)
   // Ayuda emergente automática para términos como UAS7 en todo el sitio
   onMount(() => initGlossary(document.body))
+  onMount(initMarcaCambios)
   $: diaryHref = `${routeHref('diario')}#registro`
   $: showDiaryFab = route !== 'diario' && !quizOpen && !menuOpen && !cookiesOpen
   async function openMenu() {

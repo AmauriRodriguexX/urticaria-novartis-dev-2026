@@ -5,7 +5,7 @@ import { NOTA_TEST } from './site.js'
 const BASE = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`
 
 // Parámetros de las ligas de prueba (escenario, hora, ciudad, clima) que se conservan al navegar entre páginas.
-const TEST_PARAMS = ['vista', 'hora', 'ciudad', 'city', 'temp', 'temperatura', 'blog']
+const TEST_PARAMS = ['vista', 'hora', 'ciudad', 'city', 'temp', 'temperatura', 'blog', 'cambios']
 
 // Vista para capturas: ?blog=vacio muestra el blog sin artículos (Novartis aún no valida ninguno).
 // Sin el parámetro, el sitio sigue mostrando los artículos de ejemplo.
